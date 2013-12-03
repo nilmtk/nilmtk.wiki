@@ -79,7 +79,7 @@ plt.show()
 
 `nilmtk.disaggregate`
 
-See code example above
+See code example above.  The basic pattern is: instantiate a subclass of `Disaggregator` and then call `train` to teach the disaggregator object what each appliance looks like and then call `disaggregate` to disaggregate.
 
 # Performance metrics of the disaggregation
 
