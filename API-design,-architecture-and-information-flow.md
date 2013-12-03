@@ -11,21 +11,24 @@ We should read [Buitinck et al 2013](http://dtai.cs.kuleuven.be/lml/papers/lml20
 5. Test
 6. Score
 
-## Example
+## Information flow and example
+
+To start disaggregation,  we first instantiate an object which will be responsible for learning what appliances look like and then for disaggregating an aggregate timeseries:
 
 ```python
-# Train Disaggregator object on generic appliance data.
-# Use George Hart’s NALM algorithm
 disaggregator = nilmtk.disaggregate.ms_nalm.MS_NALM()
+```
 
+In this specific example, we're using George Hart et al's MS_NALM algorithm.  The common interface to all the NILM algorithms is defined in the abstract base class `nilmtk.disaggregate.Disaggregator`.  `MS_NALM` is a subclass of `Disaggregator`.  One of the ultimate aims of the `nilmtk` is that, in order to swap the disaggregation algorithm, you just need to use a different subclass of `Disaggregator`.
+
+Next, we need to teach our `Disaggregator` object to recognise appliances (e.g. to learn that a fridge uses 50-300 Watts when running):
+
+```python
 for appliance in ['train_fridge1.h5', 'train_fridge2.h5', 'train_kettle1.h5', ...]:
     disaggregator.train(appliance)
+```
 
-# Internally, we could have a nilmtk.Appliance superclass which implements 
-# methods required by all Disaggregators (e.g. get_steady_states() etc) and
-# then each subclass of Disaggregator would pick the appropriate Appliance
-# subclass for its purposes.  e.g. Hart’s disaggregator would 
-# use ApplianceFiniteStateMachine (a subclass of Appliance).
+Each appliance is modelled using a subclass of `nilmtk.appliance.Appliance`.  Different `Disaggregator`s use different `Appliance` models.  For example, `MS_NALM` uses `ApplianceFSM` (Appliance Finite State Machine) which would represent each appliance state as a node in a `NetworkX` graphical model.
 
 # Load aggregate data into a Pandas TimeSeries
 aggregate = nilmtk.load('aggregate_test.h5') # can accept .h5 or .csv
