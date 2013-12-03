@@ -13,6 +13,13 @@ We should read [Buitinck et al 2013](http://dtai.cs.kuleuven.be/lml/papers/lml20
 
 ## Information flow and example
 
+First, we can convert from several different datasets to [nilmtk's standard file format](https://github.com/nilmtk/nilmtk/wiki/File-formats).  We have functions for loading each dataset into memory as a `DataSet` class.  You could either proceed with nilmtk disaggregation using this data or, if you just want to use nilmtk as a file format converter, you can export the data back to disk as our standard format.
+
+```python
+dataset = nilmtk.format_converters.load_hes('hes.csv') # load into memory
+nilmtk.format_converters.export_dataset(dataset, 'hes.h5') # export to disk
+```
+
 To start disaggregation,  we first instantiate an object which will be responsible for learning what appliances look like and then for disaggregating an aggregate timeseries:
 
 ```python
@@ -72,14 +79,13 @@ If you wanted, you could now output the appliance estimates as a CSV or HDF5 fil
 nilmtk.format_converters.export_dataframe(appliance_estimates, 'appliance_estimates.h5')
 ```
 
-Some Disaggregators will be capable of reporting confidences.  Retrieve this with:
+Some `Disaggregators` will be capable of reporting confidences.  Retrieve this with:
 
 ```python
 confidences = disaggregator._confidences
 ```
 
-`confidences` will be a dataframe identical to the one returned by `disaggregate()` but where each
-element represents the confidence of the estimate.
+`confidences` will be a DataFrame with the same structure as the one returned by `disaggregate()` but where each element represents the confidence of the estimate as a value between 0 and 1.
 
 Plot standard set of performance metrics:
 
@@ -112,6 +118,14 @@ Ultimately, the full API documentation will be automatically extracted from the 
 * downsample (either by averaging multiple samples or throwing away unneeded data to simulate the way some home energy monitors sample!)
 * smooth
 * remove “insane” values
+
+# Format conversion
+
+`nilmtk.format_converters`
+
+## DataSet class
+
+`nilmtk.format_converters.DataSet`
 
 # Disaggregation
 
