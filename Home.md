@@ -24,9 +24,13 @@ NILMTK is primarily an aide for NILM researchers.
 In time, the NILMTK should provide services such as:
 
 * Convert many disparate [NILM datasets](http://blog.oliverparson.co.uk/2012/06/public-data-sets-for-nialm.html) into [a common, well-defined format](https://github.com/nilmtk/nilmtk/wiki/File-formats).
-* Generate statistics for NILM datasets (e.g. correlations between appliances; correlations between appliances and weather etc)
+* Generate statistics for NILM datasets.  e.g.
+  * correlations between appliances
+  * correlations between appliances and weather etc...
 * Provide basic pre-processing steps like normalisation and calibration
-* Implement several reference NILM algorithms (e.g. Hart et al's algorithms)
+* Implement several reference NILM algorithms. e.g.
+  * Hart et al's MS_NALM and/or AS_NALM algorithms
+  * Combinatorial Optimization
 * Make it as easy as possible for researchers to implement and test new NILM algorithms
 * Output the NILM appliance estimates as a standard file format for processing in other development environments (e.g. Matlab).
 * Calculate and plot NILM metrics (F-measure, ROC, etc)
