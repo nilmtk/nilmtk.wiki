@@ -1,4 +1,4 @@
-Welcome to the Non-Intrusive Load Monitoring ToolKit (NILMTK) wiki!
+Welcome to the Non-Intrusive Load Monitoring ToolKit (nilmtk) wiki!
 
 Please see [the list of pages in this wiki](https://github.com/nilmtk/nilmtk/wiki/_pages)
 
@@ -18,10 +18,10 @@ This process is sometimes called:
 * "energy disaggregation"
 * "smart meter disaggregation"
 
-# Specific aims the NILMTK
+# Specific aims the nilmtk
 
-NILMTK is primarily an aide for NILM researchers.  
-In time, the NILMTK should provide services such as:
+nilmtk is primarily an aide for NILM researchers.  
+In time, the nilmtk should provide services such as:
 
 * Convert many disparate [NILM datasets](http://blog.oliverparson.co.uk/2012/06/public-data-sets-for-nialm.html) into [a common, well-defined format](https://github.com/nilmtk/nilmtk/wiki/File-formats).
 * Generate statistics for NILM datasets.  e.g.
