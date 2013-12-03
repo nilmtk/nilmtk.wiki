@@ -5,3 +5,19 @@ At this early stage, we expect the main NILM code will work with two or three re
 Converters will exist to get data from existing public NILM datasets and convert to REDD+.
 
 Exporters will exist to get data out of NILMTK into REDD+ from multiple points in the pipeline.
+
+# Attributes to describe in metadata
+
+## For all power data
+
+* which parameters are measured? (active? apparent? voltage?)
+* sample rate (we can usually guess this from the data but sometimes it might be computationally easier and less ambiguous to put this into the metadata)
+* timezone
+* geo location
+
+## For appliance data
+
+* appliance name
+* appliance class
+* appliance age
+
