@@ -37,12 +37,12 @@ for appliance in ['train_fridge1.h5', 'train_fridge2.h5', 'train_kettle1.h5', ..
     disaggregator.train(appliance)
 ```
 
-Each appliance is modelled using a subclass of `nilmtk.appliance.Appliance`.  Different `Disaggregator`s use different `Appliance` models.  For example, `MS_NALM` uses `ApplianceFSM` (Appliance Finite State Machine) which would represent each appliance state as a node in a `NetworkX` graphical model.
+Each appliance is modelled using a subclass of `nilmtk.appliance.Appliance`.  Different `Disaggregators` use different `Appliance` models.  For example, `MS_NALM` uses `ApplianceFSM` (Appliance Finite State Machine) which represents each appliance state as a node in a `NetworkX` graphical model.
 
-Next we need to load our aggregate data:
+Next, if we haven't done so already, we need to load our aggregate data:
 
 ```python
-aggregate = nilmtk.load('aggregate_test.h5') # can accept .h5 or .csv
+aggregate = nilmtk.dataset.load('aggregate_test.h5') # can accept .h5 or .csv
 ```
 `load` just wraps Pandas's `load_csv` and `HDFStore`.
 
