@@ -30,36 +30,66 @@ for appliance in ['train_fridge1.h5', 'train_fridge2.h5', 'train_kettle1.h5', ..
 
 Each appliance is modelled using a subclass of `nilmtk.appliance.Appliance`.  Different `Disaggregator`s use different `Appliance` models.  For example, `MS_NALM` uses `ApplianceFSM` (Appliance Finite State Machine) which would represent each appliance state as a node in a `NetworkX` graphical model.
 
-# Load aggregate data into a Pandas TimeSeries
+Next we need to load our aggregate data:
+
+```python
 aggregate = nilmtk.load('aggregate_test.h5') # can accept .h5 or .csv
+```
+`load` just wraps Pandas's `load_csv` and `HDFStore`.
 
-# Remove insanely large values
-aggregate = nilmtk.filter(aggregate, how='remove_insane')
+`aggregate` is now a Pandas DataFrame where each row is a time step and columns labels are one of `voltage | active | apparent | reactive`.  Of course, some datasets record just `apparent` power, some record just `active`, some record `active` and `reactive` etc.  i.e. lots of combinations are possible!
 
-# Disaggregate! ;)
-appliance_estimates = disaggregator.disaggregate(aggregate_test)
+Let's assume that we have voltage, so let's normalise using the voltage (as per Hart 1992):
 
-# Or should we not bother with the above four lines and instead just do
-# appliance_estimates = disaggregator.disaggregate('aggregate.h5') ?
-# but that would give us less opportunity to pre-process.
+```python
+aggregate = nilmtk.preprocessing.normalise(aggregate)
+```
 
-# What data structure would we use for appliance_estimates?
-# let’s go for a dataframe (matrix) where each row is a time slice and columns are appliances.
-# Each element of this matrix would describe both:
-#  * estimated appliance state
-#  * estimated appliance power consumption
+And now let's remove any insanely large values:
 
-# Some Disaggregators will be capable of reporting confidences.  Retrieve this with:
+```python
+aggregate = nilmtk.preprocessing.filter(aggregate, how='remove_larger_than', threshold=10000)
+```
+
+(**or should we just do: `MAX_POWER = 10000; aggregate = aggregate[aggregate > MAX_POWER]` ???**)
+
+Now we can disaggregate!
+
+```python
+appliance_estimates = disaggregator.disaggregate(aggregate)
+```
+
+Internally, `disaggregate` first extracts features from the `aggregate` data using functions defined in `nilmtk.feature_detectors`.  For example, `MS_NALM` uses `nilmtk.feature_detectors.steady_states`.  Feature detectors take a Pandas DataFrame as their input (and possibly some other parameters to modify their behaviour) and return a DataFrame.  Different feature detectors provide different outputs so the meaning of each column of the DataFrame varies from feature detector to feature detector.  In the case of `steady_states`, each row represents a detected steady state; the index is the start time of the steady state; the first column is the end time; and the second column is the mean power of the steady state.
+
+`appliance_estimates` is now a DataFrame (matrix) where each row is a time slice and columns are appliances.
+Each element of this matrix holds a tuple describing:
+* estimated appliance state
+* estimated appliance power consumption
+
+If you wanted, you could now output the appliance estimates as a CSV or HDF5 file:
+
+```python
+nilmtk.format_converters.export_dataframe(appliance_estimates, 'appliance_estimates.h5')
+```
+
+Some Disaggregators will be capable of reporting confidences.  Retrieve this with:
+
+```python
 confidences = disaggregator._confidences
-# This will be a dataframe identical to the one returned by disaggregate() but where each
-# element represents the confidence of the estimate.
+```
 
-# Plot standard set of performance metrics
+`confidences` will be a dataframe identical to the one returned by `disaggregate()` but where each
+element represents the confidence of the estimate.
+
+Plot standard set of performance metrics:
+
+```python
 ground_truth = nilmtk.load_ground_truth('individual_appliance_data.h5')
 fig = nilmtk.metrics.std_performance_metrics(appliance_estimates, 
                                              ground_truth)
 plt.show()
 ```
+
 # API
 
 Ultimately, the full API documentation will be automatically extracted from the code, probably using [Sphinx](http://sphinx-doc.org/).  Below are some initial plans...
