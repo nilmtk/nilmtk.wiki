@@ -69,7 +69,7 @@ plt.show()
 
 ## Supplied by one-line call to Pandas 
 
-(although we may want to wrap these?)
+(**Should nilmtk.preprocessing wrap these?**)
 
 * downsample (either by averaging multiple samples or throwing away unneeded data to simulate the way some home energy monitors sample!)
 * smooth
