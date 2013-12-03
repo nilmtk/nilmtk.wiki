@@ -29,18 +29,14 @@ for appliance in ['train_fridge1.h5', 'train_fridge2.h5', 'train_kettle1.h5', ..
 aggregate = nilmtk.load('aggregate_test.h5') # can accept .h5 or .csv
 
 # Remove insanely large values
-MAX_POWER = 10000 # Watts
-aggregate = aggregate[aggregate < MAX_POWER]
-
-# Or replace the lines above with:
-# filtered_aggregate=nilmtk.filter(aggregate, how=’remove_insane’)
+aggregate = nilmtk.filter(aggregate, how='remove_insane')
 
 # Disaggregate! ;)
 appliance_estimates = disaggregator.disaggregate(aggregate_test)
 
 # Or should we not bother with the above four lines and instead just do
-# appliance_estimates = disaggregator.disaggregate(‘aggregate.h5’) ?
-# but that would give us less opportunity to pre-processing.
+# appliance_estimates = disaggregator.disaggregate('aggregate.h5') ?
+# but that would give us less opportunity to pre-process.
 
 # What data structure would we use for appliance_estimates?
 # let’s go for a dataframe (matrix) where each row is a time slice and columns are appliances.
@@ -54,7 +50,7 @@ confidences = disaggregator._confidences
 # element represents the confidence of the estimate.
 
 # Plot standard set of performance metrics
-ground_truth = nilmtk.load_ground_truth(‘individual_appliance_data.h5’)
+ground_truth = nilmtk.load_ground_truth('individual_appliance_data.h5')
 fig = nilmtk.metrics.std_performance_metrics(appliance_estimates, 
                                              ground_truth)
 plt.show()
