@@ -27,6 +27,7 @@ In time, the nilmtk should provide services such as:
 * Generate statistics for NILM datasets.  e.g.
   * correlations between appliances
   * correlations between appliances and weather etc...
+* Provide a simple but powerful [API](https://github.com/nilmtk/nilmtk/wiki/API-design,-architecture-and-information-flow), modelled perhaps on [scikit-learn](http://scikit-learn.org/stable/)'s excellent API.
 * Provide basic pre-processing steps like normalisation and calibration
 * Implement several reference NILM algorithms. e.g.
   * Hart et al's MS_NALM and/or AS_NALM algorithms
