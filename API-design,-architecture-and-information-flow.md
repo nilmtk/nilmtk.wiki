@@ -16,8 +16,10 @@ We should read [Buitinck et al 2013](http://dtai.cs.kuleuven.be/lml/papers/lml20
 First, we can convert from several different datasets to [nilmtk's standard file format](https://github.com/nilmtk/nilmtk/wiki/File-formats).  We have functions for loading each dataset into memory as a `DataSet` class.  You could either proceed with nilmtk disaggregation using this data or, if you just want to use nilmtk as a file format converter, you can export the data back to disk as our standard format.
 
 ```python
-dataset = nilmtk.format_converters.load_hes('hes.csv') # load into memory
-nilmtk.format_converters.export_dataset(dataset, 'hes.h5') # export to disk
+dataset = nilmtk.dataset.load_hes('hes.csv') # load into memory as DataSet object (based on Pandas Panel?)
+dataset.export('hes.h5') # export to disk as standard format
+dataset.print_summary_stats() # print summary stats of dataset (number of houses; uptime; etc)
+building = dataset['house1'] # extract aggregate and appliance data for house1 as Pandas DataFrame
 ```
 
 To start disaggregation,  we first instantiate an object which will be responsible for learning what appliances look like and then for disaggregating an aggregate timeseries:
