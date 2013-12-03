@@ -9,4 +9,20 @@ We should read [Buitinck et al 2013](http://dtai.cs.kuleuven.be/lml/papers/lml20
 5. Test
 6. Score
 
+# Pre-processing
+
+Supplied by one-line call to Pandas (although we may want to wrap these?):
+
+* downsample (either by averaging multiple samples or throwing away unneeded data to simulate the way some home energy monitors sample!)
+* smooth
+* remove “insane” values
+
+Supplied by NILMTK:
+
+* [calibration](https://github.com/nilmtk/nilmtk/issues/1)
+* [normalisation using voltage](https://github.com/nilmtk/nilmtk/issues/2) (as per Hart 1992)
+* [contiguous time slices](https://github.com/nilmtk/nilmtk/issues/3)
+* [mains data with greater than x% available in appliance stream as well](https://github.com/nilmtk/nilmtk/issues/4). Interesting to know how different approaches fare when say only top 2 loads were instrumented (more scalable and realistic) v/s when everything is instrumented (more lab like)
+
+
 ... more to add from Google Doc...
