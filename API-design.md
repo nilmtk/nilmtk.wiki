@@ -79,7 +79,7 @@ plt.show()
 
 `nilmtk.disaggregate`
 
-See example above
+See code example above
 
 # Performance metrics of the disaggregation
 
