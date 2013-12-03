@@ -1,3 +1,5 @@
+# Broad aims
+
 [scikit-learn](http://scikit-learn.org/stable/)'s API is a lovely model to try to emulate.
 
 We should read [Buitinck et al 2013](http://dtai.cs.kuleuven.be/lml/papers/lml2013_api_sklearn.pdf) from Scikit-Learn and see how we can write our codebase on similar lines. Another article to read is Daoud Clarke's blog post "[Why I Love Scikit-Learn](http://daoudclarke.github.io/machine%20learning%20in%20practice/2013/09/18/why-i-love-scikit-learn/)". Everything fits beautifully into the pipeline:
@@ -9,7 +11,7 @@ We should read [Buitinck et al 2013](http://dtai.cs.kuleuven.be/lml/papers/lml20
 5. Test
 6. Score
 
-# Example
+## Example
 
 ```python
 # Train Disaggregator object on generic appliance data.
@@ -55,6 +57,9 @@ fig = nilmtk.metrics.std_performance_metrics(appliance_estimates,
                                              ground_truth)
 plt.show()
 ```
+# API
+
+Ultimately, the full API documentation will be automatically extracted from the code, probably using [Sphinx](http://sphinx-doc.org/).  Below are some initial plans...
 
 # Pre-processing
 
