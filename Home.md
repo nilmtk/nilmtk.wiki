@@ -18,7 +18,7 @@ This process is sometimes called:
 * "energy disaggregation"
 * "smart meter disaggregation"
 
-# Specific aims the nilmtk
+# Aims of nilmtk
 
 nilmtk is primarily an aide for NILM researchers.  
 In time, the nilmtk should provide services such as:
