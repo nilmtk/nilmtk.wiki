@@ -4,3 +4,5 @@
 * A NILM researcher who has just implemented a new NILM algorithm in the NILMTK framework and wants to test its performance using standard datasets and standard performance metrics. In the design space, this represents the **ease of use**.
 * Say I wish to see the correlations with other sensory stream and how it affects NILM and vice versa. Say, occupancy using electricity (NIOM papers in Buildsys 2013) or NILM using motion sensors, water-energy nexus. So, in the design space, this represents the **extensibility of the framework**.
 * Testing the effect of sample rate on NILM performance across all implemented NILM algorithms.
+* Matlab user who just wants to use nilmtk as a format converter
+* Matlab user who has done all disaggregation in Matlab and wants to use nilmtk just for plotting performance metrics
