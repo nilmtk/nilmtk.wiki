@@ -1,6 +1,6 @@
 This page will describe the on-disk file formats used by NILMTK (a different wiki page will describe the in-memory data structures).
 
-At this early stage, we expect the main NILM code will work with two or three representations (CSV, [HDF5](http://en.wikipedia.org/wiki/Hierarchical_Data_Format) and maybe MAT) of a data format which is a basically an extension of [REDD](http://redd.csail.mit.edu/) (should we call it REDD+ ?!?)  It will probably be REDD plus some metadata.  Perhaps [the extension of REDD used in Jack's dataset](https://github.com/JackKelly/rfm_ecomanager_logger/wiki/Data-format) would be a good start?.
+At this early stage, we expect the main NILM code will work with two or three representations (CSV, [HDF5](http://en.wikipedia.org/wiki/Hierarchical_Data_Format) and maybe MAT) of a data format which is a basically an extension of [REDD](http://redd.csail.mit.edu/)  It will probably be REDD plus some metadata.  (should we call it REDD+ ?!?)  Perhaps [the extension of REDD used in Jack's dataset](https://github.com/JackKelly/rfm_ecomanager_logger/wiki/Data-format) would be a good start?.
 
 Converters will exist to get data from existing public NILM datasets and convert to REDD+.
 
