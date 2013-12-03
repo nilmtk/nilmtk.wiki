@@ -20,8 +20,8 @@ This process is sometimes called:
 
 # Aims of nilmtk
 
-nilmtk is primarily an aide for NILM researchers.  
-In time, the nilmtk should provide services such as:
+nilmtk is primarily an aide for NILM researchers.  It is in its very earliest stages of development but,  
+in time, the nilmtk may provide services such as:
 
 * Convert many disparate [NILM datasets](http://blog.oliverparson.co.uk/2012/06/public-data-sets-for-nialm.html) into [a common, well-defined format](https://github.com/nilmtk/nilmtk/wiki/File-formats).
 * Generate statistics for NILM datasets.  e.g.
