@@ -201,6 +201,10 @@ Ultimately, the full API documentation will be automatically extracted from the 
 }
 
          ```
+Some of the fields are optional (eg. house information), while some of the fields are necessary (eg. mains.features)
+
+2. Optional Traces
+TODO: Need to figure out how to store them. I think we need to think from a use case perspective. Possibly think about NIOM?
 
 ## DataSet class
 
