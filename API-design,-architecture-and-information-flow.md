@@ -103,7 +103,7 @@ whole Building object:
 
 ```python
 train, test = nilmtk.cross_validation.train_test_split(building, test_size=0.4)
-disaggregator.train_on_building(train)
+disaggregator.train_supervised_on_aggregate(train.aggregate, train.appliances)
 ```
 
 `train_test_split` returns two new Building objects.
@@ -111,7 +111,7 @@ disaggregator.train_on_building(train)
 ##### Train from aggregate data only
 
 ```python
-disaggregator.train_on_aggregate(train)
+disaggregator.train_unsupervised_on_aggregate(train.aggregate)
 ```
 
 #### Saving and loading previous trained models
@@ -130,13 +130,15 @@ Let's assume that we have voltage, so let's normalise using the
 voltage (as per Hart 1992):
 
 ```python
-aggregate = nilmtk.preprocessing.normalise(aggregate)
+train.aggregate = nilmtk.preprocessing.normalise(train.aggregate)
 ```
 
 And now let's remove any insanely large values:
 
 ```python
-aggregate = nilmtk.preprocessing.filter(aggregate, how='remove_larger_than', threshold=10000)
+train.aggregate = nilmtk.preprocessing.filter(train.aggregate,
+                                              how='remove_larger_than',
+                                              threshold=10000)
 ```
 
 (**or should we just do: `MAX_POWER = 10000; aggregate = aggregate[aggregate > MAX_POWER]` ???**)
