@@ -13,43 +13,119 @@ We should read [Buitinck et al 2013](http://dtai.cs.kuleuven.be/lml/papers/lml20
 
 ## Information flow and example
 
-First, we can convert from several different datasets to [nilmtk's standard file format](https://github.com/nilmtk/nilmtk/wiki/File-formats).  We have functions for loading each dataset into memory as a `DataSet` object.  You could either proceed with nilmtk disaggregation using this data or, if you just want to use nilmtk as a file format converter, you can export the data back to disk as our standard format.
+*At present, this just illustrates our design aims.  This code is not
+ runnable yet!*
+
+### Loading and converting NILM datasets
+
+We can convert from several different datasets to
+[nilmtk's standard file format](https://github.com/nilmtk/nilmtk/wiki/File-formats).
+We have functions for loading each dataset into memory as a `DataSet`
+object.  You could either proceed with nilmtk disaggregation using
+this data or, if you just want to use nilmtk as a file format
+converter, you can export the data back to disk as our standard
+format.
 
 ```python
 dataset = nilmtk.dataset.hes.HES()
-dataset.load('hes.csv') # load into memory as DataSet object
-dataset.export('hes.h5') # export to disk as standard format
-dataset.print_summary_stats() # print summary stats of dataset (number of houses; uptime; etc)
-building = dataset.buildings['house1'] # extract aggregate and appliance data for house1 as Pandas DataFrame
+dataset.load('hes.csv') # load original HES data directly into memory
+dataset.export('hes_converted.h5') # export to disk as nilmtk standard format
+dataset.print_summary_stats() # print number of houses; uptime; etc
+building = dataset.buildings['house1'] # extract aggregate and appliance data for house1
+aggregate = building.get_aggregate() # aggregate is now a DataFrame
 ```
 
-To start disaggregation,  we first instantiate an object which will be responsible for learning what appliances look like and then for disaggregating an aggregate timeseries:
+`aggregate` is now a Pandas DataFrame where each row is a time step
+and columns labels are some combination of `voltage | active | apparent |
+reactive`.  Of course, some datasets record just `apparent` power,
+some record just `active`, some record `active` and `reactive` etc.
+i.e. lots of combinations are possible!
+
+### Disaggregation
+
+To start disaggregation, we first instantiate an object which will be
+responsible for learning what appliances look like and then for
+disaggregating an aggregate timeseries:
 
 ```python
 disaggregator = nilmtk.disaggregate.ms_nalm.MS_NALM()
 ```
 
-In this specific example, we're using George Hart et al's MS_NALM algorithm.  The common interface to all the NILM algorithms is defined in the abstract base class `nilmtk.disaggregate.Disaggregator`.  `MS_NALM` is a subclass of `Disaggregator`.  One of the ultimate aims of the `nilmtk` is that, in order to swap the disaggregation algorithm, you just need to use a different subclass of `Disaggregator`.
+In this specific example, we're using George Hart et al's MS_NALM
+algorithm.  The common interface to all the NILM algorithms is defined
+in the abstract base class `nilmtk.disaggregate.Disaggregator`.
+`MS_NALM` is a subclass of `Disaggregator`.  One of the ultimate aims
+of the `nilmtk` is that, in order to swap the disaggregation
+algorithm, you just need to use a different subclass of
+`Disaggregator`.
 
-Next, we need to teach our `Disaggregator` object to recognise appliances (e.g. to learn that a fridge uses 50-300 Watts when running):
+#### Training the Disaggregator object
+
+Next, we need to teach our `Disaggregator` object to recognise
+appliances (e.g. to learn that a fridge uses 50-300 Watts when
+running):
+
+Under the hood, each appliance is modelled using a subclass of
+`nilmtk.appliance.Appliance`.  Different `Disaggregators` use
+different `Appliance` models.  For example, `MS_NALM` uses
+`ApplianceFSM` (Appliance Finite State Machine) which represents each
+appliance state as a node in a `NetworkX` graphical model.
+
+There are three options for training the system
+to recognise appliances (not all options are supported by all
+Disaggregators):
+
+##### Train from appliance data only
+
+You can train just from appliance data (e.g. if you show the system
+enough examples of different 'fridges' then it should be able to spot a fridge
+in most new houses):
 
 ```python
-for appliance in ['train_fridge1.h5', 'train_fridge2.h5', 'train_kettle1.h5', ...]:
-    disaggregator.train(appliance)
+for appliance in ['fridge1.csv', 'fridge2.csv', 'kettle1.csv']:
+    disaggregator.train_on_appliances(appliance)
+
+test_building = building
 ```
 
-Each appliance is modelled using a subclass of `nilmtk.appliance.Appliance`.  Different `Disaggregators` use different `Appliance` models.  For example, `MS_NALM` uses `ApplianceFSM` (Appliance Finite State Machine) which represents each appliance state as a node in a `NetworkX` graphical model.
+In this situation, splitting the aggregate dataset into 'train' and
+'test' sets is not necessary (because there is already a hard
+distinction between the training (appliance) data and the test
+(aggregate) data).
 
-Next, if we haven't done so already, we need to load our aggregate data:
+##### Train from both aggregate and associated appliance data
+
+If you have a dataset which records individual appliance
+activations simultaneously with aggregate power then train it on a
+whole Building object:
 
 ```python
-aggregate = nilmtk.dataset.load('aggregate_test.h5') # can accept .h5 or .csv
+train, test = nilmtk.cross_validation.train_test_split(building, test_size=0.4)
+disaggregator.train_on_building(train)
 ```
-`load` just wraps Pandas's `load_csv` and `HDFStore`.
 
-`aggregate` is now a Pandas DataFrame where each row is a time step and columns labels are one of `voltage | active | apparent | reactive`.  Of course, some datasets record just `apparent` power, some record just `active`, some record `active` and `reactive` etc.  i.e. lots of combinations are possible!
+`train_test_split` returns two new Building objects.
 
-Let's assume that we have voltage, so let's normalise using the voltage (as per Hart 1992):
+##### Train from aggregate data only
+
+```python
+disaggregator.train_on_aggregate(train)
+```
+
+#### Saving and loading previous trained models
+
+```python
+# Export the trained model
+disaggregator.save_model('model.json')
+
+# Load learnt model
+disaggregator.load_model('model.json')
+```
+
+### Pre-process aggregate data
+
+Let's assume that we have voltage, so let's normalise using the
+voltage (as per Hart 1992):
 
 ```python
 aggregate = nilmtk.preprocessing.normalise(aggregate)
@@ -63,23 +139,36 @@ aggregate = nilmtk.preprocessing.filter(aggregate, how='remove_larger_than', thr
 
 (**or should we just do: `MAX_POWER = 10000; aggregate = aggregate[aggregate > MAX_POWER]` ???**)
 
-Now we can disaggregate!
+### Now we can disaggregate!
 
 ```python
-appliance_estimates = disaggregator.disaggregate(aggregate)
+test_building.appliance_estimates = disaggregator.disaggregate(test_building)
 ```
 
-Internally, `disaggregate` first extracts features from the `aggregate` data using functions defined in `nilmtk.feature_detectors`.  For example, `MS_NALM` uses `nilmtk.feature_detectors.steady_states`.  Feature detectors take a Pandas DataFrame as their input (and possibly some other parameters to modify their behaviour) and return a DataFrame.  Different feature detectors provide different outputs so the meaning of each column of the DataFrame varies from feature detector to feature detector.  In the case of `steady_states`, each row represents a detected steady state; the index is the start time of the steady state; the first column is the end time; and the second column is the mean power of the steady state.
+Internally, `disaggregate` first extracts features from the
+`aggregate` data using functions defined in
+`nilmtk.feature_detectors`.  For example, `MS_NALM` uses
+`nilmtk.feature_detectors.steady_states`.  Feature detectors take a
+Pandas DataFrame as their input (and possibly some other parameters to
+modify their behaviour) and return a DataFrame.  Different feature
+detectors provide different outputs so the meaning of each column of
+the DataFrame varies from feature detector to feature detector.  In
+the case of `steady_states`, each row represents a detected steady
+state; the index is the start time of the steady state; the first
+column is the end time; and the second column is the mean power of the
+steady state.
 
-`appliance_estimates` is now a DataFrame (matrix) where each row is a time slice and columns are appliances.
-Each element of this matrix holds a tuple describing:
+`appliance_estimates` is now a DataFrame (matrix) where each row is a
+time slice and columns are appliances.  Each element of this matrix
+holds a tuple describing:
 * estimated appliance state
 * estimated appliance power consumption
 
 If you wanted, you could now output the appliance estimates as a CSV or HDF5 file:
 
 ```python
-nilmtk.dataset.export_dataframe(appliance_estimates, 'appliance_estimates.h5')
+nilmtk.dataset.export_dataframe(test_building.appliance_estimates,
+                                'appliance_estimates.h5')
 ```
 
 Some `Disaggregators` will be capable of reporting confidences.  Retrieve this with:
@@ -88,15 +177,22 @@ Some `Disaggregators` will be capable of reporting confidences.  Retrieve this w
 confidences = disaggregator._confidences
 ```
 
-`confidences` will be a DataFrame with the same structure as the one returned by `disaggregate()` but where each element represents the confidence of the estimate as a value between 0 and 1.
+`confidences` will be a DataFrame with the same structure as the one
+returned by `disaggregate()` but where each element represents the
+confidence of the estimate as a value between 0 and 1.
 
-Plot standard set of performance metrics:
+### Plot standard set of performance metrics
 
 ```python
-ground_truth = nilmtk.load_ground_truth('individual_appliance_data.h5')
-fig = nilmtk.metrics.std_performance_metrics(appliance_estimates, 
-                                             ground_truth)
+# If you want a simple way to plot and print scores on a
+# standard suite of metrics then use:
+fig = nilmtk.metrics.std_performance_metrics(test_building)
 plt.show()
+
+# If you want individual scores then:
+score={}
+for metric in ['f1_score', 'roc' ,'precision' ,'MNE']:
+    score[metric]= nilmtk.metrics.run_metric(metric, test_building)
 ```
 
 # API
