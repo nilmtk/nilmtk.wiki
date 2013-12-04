@@ -158,11 +158,11 @@ state; the index is the start time of the steady state; the first
 column is the end time; and the second column is the mean power of the
 steady state.
 
-`appliance_estimates` is now a DataFrame (matrix) where each row is a
-time slice and columns are appliances.  Each element of this matrix
-holds a tuple describing:
+`appliance_estimates` is now a DataFrame (2D matrix) or Panel (3D matrix) where each row is a
+time slice and columns are appliances.  The third dimension holds some combination of:
 * estimated appliance state
 * estimated appliance power consumption
+* confidence
 
 If you wanted, you could now output the appliance estimates as a CSV or HDF5 file:
 
@@ -170,16 +170,6 @@ If you wanted, you could now output the appliance estimates as a CSV or HDF5 fil
 nilmtk.dataset.export_dataframe(test_building.appliance_estimates,
                                 'appliance_estimates.h5')
 ```
-
-Some `Disaggregators` will be capable of reporting confidences.  Retrieve this with:
-
-```python
-confidences = disaggregator._confidences
-```
-
-`confidences` will be a DataFrame with the same structure as the one
-returned by `disaggregate()` but where each element represents the
-confidence of the estimate as a value between 0 and 1.
 
 ### Plot standard set of performance metrics
 
