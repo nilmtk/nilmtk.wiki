@@ -85,7 +85,9 @@ in most new houses):
 appliances = {'fridge': 'fridge1.csv', 'fridge2.csv',
               'kettle': 'kettle1.csv', 'kettle2.csv'}
 disaggregator.train_on_appliances(appliances)
+
 test_building = building
+# Code below uses test_building
 ```
 
 In this situation, splitting the aggregate dataset into 'train' and
