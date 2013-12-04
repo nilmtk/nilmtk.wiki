@@ -82,9 +82,9 @@ enough examples of different 'fridges' then it should be able to spot a fridge
 in most new houses):
 
 ```python
-for appliance in ['fridge1.csv', 'fridge2.csv', 'kettle1.csv']:
-    disaggregator.train_on_appliances(appliance)
-
+appliances = {'fridge': 'fridge1.csv', 'fridge2.csv',
+              'kettle': 'kettle1.csv', 'kettle2.csv'}
+disaggregator.train_on_appliances(appliances)
 test_building = building
 ```
 
