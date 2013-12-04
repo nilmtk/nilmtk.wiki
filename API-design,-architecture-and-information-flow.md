@@ -125,6 +125,83 @@ Ultimately, the full API documentation will be automatically extracted from the 
 
 `nilmtk.format_converters`
 
+#### Input: This module can take as input following data:
+
+1. One of the available NILM datasets (available as CSV) + other optional parameters such as weather, water meter
+2. Data accessible by HTTP REST calls (for real systems)
+
+#### Output: Following formatted CSV and HDF store
+
+1. Power traces
+    1. Aggregate data (M samples X N features; indexed on Unix timestamp)
+    2. Appliance data (M' samples X N' features for each appliance; indexed on Unix timestamp)
+    3. Power Metadata 
+         ```
+{
+    "home": {
+        "occupants": 2,
+        "area": 400,
+        "phases": 2
+    },
+    "mains": {
+        "features": [
+            {
+                "type": "power",
+                "name": "real_power",
+                "dtype": "float",
+                "units": "W",
+                "feature_index": 1
+            },
+            {
+                "type": "power",
+                "name": "apparent_power",
+                "dtype": "float",
+                "units": "W",
+                "feature_index": 2
+            },
+            {
+                "type": "voltage",
+                "name": "phase_voltage",
+                "dtype": "float",
+                "units": "V",
+                "feature_index": 3
+            }
+        ],
+        "timezone": "GMT",
+        "sample_rate": 1,
+        "rated_voltage": 230
+    },
+    "appliances": {
+        "features": [
+            {
+                "type": "voltage",
+                "name": "rated_voltage",
+                "dtype": "float",
+                "units": "V",
+                "feature_index": 2
+            },
+            {
+                "type": "power",
+                "name": "real_power",
+                "dtype": "float",
+                "units": "W",
+                "feature_index": 1
+            }
+        ],
+        "appliance_list": [
+            {
+                "type": "heating",
+                "phase": 1,
+                "rated_power": 1330,
+                "rated_states": 2,
+                "index": 3
+            }
+        ]
+    }
+}
+
+         ```
+
 ## DataSet class
 
 `nilmtk.format_converters.DataSet`
@@ -146,3 +223,5 @@ See code example above.  The basic pattern is: instantiate a subclass of `Disagg
 * histograms of on-durations
 * correlations with weather data
 * etc...
+
+
