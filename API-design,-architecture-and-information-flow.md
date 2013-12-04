@@ -16,10 +16,11 @@ We should read [Buitinck et al 2013](http://dtai.cs.kuleuven.be/lml/papers/lml20
 First, we can convert from several different datasets to [nilmtk's standard file format](https://github.com/nilmtk/nilmtk/wiki/File-formats).  We have functions for loading each dataset into memory as a `DataSet` object.  You could either proceed with nilmtk disaggregation using this data or, if you just want to use nilmtk as a file format converter, you can export the data back to disk as our standard format.
 
 ```python
-dataset = nilmtk.dataset.load_hes('hes.csv') # load into memory as DataSet object (based on Pandas Panel?)
+dataset = nilmtk.dataset.hes.HES()
+dataset.load('hes.csv') # load into memory as DataSet object
 dataset.export('hes.h5') # export to disk as standard format
 dataset.print_summary_stats() # print summary stats of dataset (number of houses; uptime; etc)
-building = dataset['house1'] # extract aggregate and appliance data for house1 as Pandas DataFrame
+building = dataset.buildings['house1'] # extract aggregate and appliance data for house1 as Pandas DataFrame
 ```
 
 To start disaggregation,  we first instantiate an object which will be responsible for learning what appliances look like and then for disaggregating an aggregate timeseries:
@@ -78,7 +79,7 @@ Each element of this matrix holds a tuple describing:
 If you wanted, you could now output the appliance estimates as a CSV or HDF5 file:
 
 ```python
-nilmtk.format_converters.export_dataframe(appliance_estimates, 'appliance_estimates.h5')
+nilmtk.dataset.export_dataframe(appliance_estimates, 'appliance_estimates.h5')
 ```
 
 Some `Disaggregators` will be capable of reporting confidences.  Retrieve this with:
@@ -121,9 +122,9 @@ Ultimately, the full API documentation will be automatically extracted from the 
 * smooth
 * remove “insane” values
 
-# Format conversion
+# DataSet loading and format conversion
 
-`nilmtk.format_converters`
+`nilmtk.dataset`
 
 #### Input: This module can take as input following data:
 
@@ -205,10 +206,6 @@ Some of the fields are optional (eg. house information), while some of the field
 
 2. Optional Traces
 TODO: Need to figure out how to store them. I think we need to think from a use case perspective. Possibly think about NIOM?
-
-## DataSet class
-
-`nilmtk.format_converters.DataSet`
 
 # Disaggregation
 
