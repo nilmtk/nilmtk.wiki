@@ -12,8 +12,8 @@
 <math>
 error^{(n)} = 
 \frac
-  { \left ( \sum_t {\left | y_t^{(n)} - \hat{y}_t^{(n)} \right |} \right ) }
-  { \left ( \sum_t {\left | y_t^{(n)} \right |} \right ) }
+  { \sum_t {\left | y_t^{(n)} - \hat{y}_t^{(n)} \right |} }
+  { \sum_t y_t^{(n)} }
 </math>
 
 == Root mean squared error ==
