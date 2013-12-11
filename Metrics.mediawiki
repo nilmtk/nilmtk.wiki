@@ -1,0 +1,24 @@
+== Notation ==
+
+* <math>T</math> - number of time slices
+* <math>t</math> - a time slice
+* <math>N</math> - number of feeds
+* <math>n</math> - a feed
+* <math>y^{(n)}_t</math> - ground truth power of feed <math>n</math> in time slice <math>t</math>
+* <math>\hat{y}^{(n)}_t</math> - estimated power of feed <math>n</math> in time slice <math>t</math>
+
+== Normalised mean error ==
+
+<math>
+error^{(n)} = 
+\frac
+  { \left ( \sum_t {\left | y_t^{(n)} - \hat{y}_t^{(n)} \right |} \right ) }
+  { \left ( \sum_t {\left | y_t^{(n)} \right |} \right ) }
+</math>
+
+== Root mean squared error ==
+
+<math>
+error^{(n)} = 
+  \sqrt{ \frac{1}{T} \sum_t {\left ( y_t - \hat{y}_t \right )^2 }
+</math>
