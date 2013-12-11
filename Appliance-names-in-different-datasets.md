@@ -24,4 +24,32 @@
 |WOE|	Wall Oven	|
 |UNE	|Unmetered Loads|
 
-Following is the convention used in SMART*
+### SMART* Circuits
+
+|Circuit id|Circuit|
+|----------|--------|
+|1|Grid|
+|2|Dryer|
+|3|OfficeOutlets|
+|4|LivingRoomOutlets|
+|5|GuestBathOutlets|
+|6|MasterBathOutlets|
+|7|LivingRoomPatioLights|
+|8|GuestBathHallLights|
+|9|DiningRoomOutlets|
+|10|OutsideOutlets|
+|11|CellarLights|
+|12|FurnaceHRV|
+|13|CellarOutlets|
+|14|WashingMachine|
+|15|FridgeRange|
+|16|DisposalDishwasher|
+|17|Microwave|
+|18|KitchenLights|
+|19|BedroomOutlets|
+|20|BedroomLights|
+|21|MasterOutlets|
+|22|MasterLights|
+|23|DuctHeaterHRV|
+|24|CounterOutlets1|
+|25|CounterOutlets2|
