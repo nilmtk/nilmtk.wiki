@@ -7,6 +7,8 @@ fatal error: numpy/arrayobject.h: No such file or directory compilation terminat
 error: command 'gcc' failed with exit status 1
 ```
 
-In this case, first find where `numpy/arrayobject.h` is stored on your system (for example, by using `locate numpy/arrayobject.h`).  (For reference: the standard location is `/usr/include/python2.7/` which  contains lots of `.h` header files and a `numpy` directory which is also full of `.h` files.)  You can now try appending your `C_INCLUDE_PATH` environment variable with the path in which you find `numpy/arrayobject.h` and try building again.
+In this case, first find where `numpy/arrayobject.h` is stored on your system (for example, by using `locate numpy/arrayobject.h`).  (For reference: the standard location is `/usr/include/python2.7/` which  contains lots of `.h` header files and a `numpy` directory which is also full of `.h` files.)  
+
+Now try appending your `C_INCLUDE_PATH` environment variable with the path in which you find `numpy/arrayobject.h` and try building again.
 
 (For reference: [here's the original issue](https://github.com/nilmtk/nilmtk/issues/44) where this problem arose and was solved.)
