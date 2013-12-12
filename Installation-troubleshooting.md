@@ -2,7 +2,7 @@
 
 If C headers for a required Python library are installed in a non-standard location (for example, because you don't have root access) then installation might fail with an error like this:
 
-```
+```bash
 fatal error: numpy/arrayobject.h: No such file or directory compilation terminated.
 error: command 'gcc' failed with exit status 1
 ```
