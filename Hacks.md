@@ -1,4 +1,4 @@
-##### Using namedtuples as column names in Pandas and indexing on them
+* ##### Using namedtuples as column names in Pandas and indexing on them
 
 ```python
 In [33]: from collections import namedtuple
