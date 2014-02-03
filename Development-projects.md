@@ -8,6 +8,7 @@ Before getting started on coding, please see our page on [development and coding
   * design and implement your own NILM algorithm (!)
   * implement any NILM algorithm from the literature 
 * The [nilmtk appliance / aggregate simulator](https://github.com/nilmtk/nilmtk/issues/26)
+* An HTML/JavaScript front-end (Nipun has already made great progress on this)
 * compare the performance of one or more NILM algorithms as you change pre-processing:
   * sample rate
   * normalisation using voltage
