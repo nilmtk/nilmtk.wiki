@@ -1,4 +1,5 @@
 * Write tests for EnergyNode which actually test that it's getting its sums correct!  (first do so on simple power data (with no gaps); then on power data with gaps (but that first needs to be processed by bookend_gaps_with_zeros)
+* Nodes need to specify which measurements to load
 * Test requirement checking in Pipeline (build a simple pipeline with a few nodes which add postconditions and make sure it does the right thing!)
 * Implement a test pre-processing filter (e.g. bookend_gaps_with_zeros)
 * Implement some functions in Meter class that make use of Pipeline (to make sure the basic design works)
