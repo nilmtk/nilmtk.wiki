@@ -1,3 +1,5 @@
+* Finish LocateGapsNode
+  * Write and test LocateGapsResults
 * Implement a test pre-processing filter bookend_gaps_with_zeros
 * Write tests for EnergyNode which actually test that it's getting its sums correct on power data with gaps (but that first needs to be processed by bookend_gaps_with_zeros)
 * Test requirement checking in Pipeline (build a simple pipeline with a few nodes which add postconditions and make sure it does the right thing!)
