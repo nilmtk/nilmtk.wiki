@@ -1,3 +1,5 @@
+* implement handling of 'gap' in timeframe.adjacent
+* write tests for timeframe.adjacent and merge
 * Finish LocateGoodSectionsNode
   * Write and test LocateGoodSectionsResults
 * Implement a test pre-processing filter bookend_gaps_with_zeros
