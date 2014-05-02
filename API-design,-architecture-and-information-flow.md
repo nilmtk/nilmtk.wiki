@@ -13,8 +13,7 @@ We should read [Buitinck et al 2013](http://dtai.cs.kuleuven.be/lml/papers/lml20
 
 ## Information flow and example
 
-*At present, this just illustrates our design aims.  This code is not
- runnable yet!*
+*NOTE THAT THIS NEEDS TO BE UPDATED!  IT IS CURRENTLY INCORRECT!  PLEASE SEE [OUR PAPER](http://arxiv.org/abs/1404.3878) FOR A DESCRIPTION OF THE API FOR NILMTK v0.1.0.  THINGS WILL CHANGE A LITTLE FOR v0.2.0*
 
 ### Loading and converting NILM datasets
 
