@@ -1,3 +1,7 @@
+### First iteration
+
+Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
+
 * Loader (or Store?) should add a `look_ahead` attribute: a DF with 10 samples.  
 * LocateGoodSectionsNode shouldn't use reframe index!  Instead use `look_ahead` to tell if last sample is start of gap or not.  Also keep state in LocateGoodSectionsNode to record whether last chunk ended with a good section or bad section.
 * Finish LocateGoodSectionsNode
