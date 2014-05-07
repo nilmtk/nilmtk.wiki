@@ -2,7 +2,6 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
-* Implement `bookend_gaps_with_zeros`
 * Write tests for EnergyNode which actually test that it's getting its sums correct on power data with gaps (but that first needs to be processed by bookend_gaps_with_zeros)
 * Test requirement checking in Pipeline (build a simple pipeline with a few nodes which add postconditions and make sure it does the right thing!)
 * pipeline needs an `iterchunks(required_measurements)` function.  Push a chunk through the pipeline and then spit out a processed DF, ready for use by train / disaggregate functions.
