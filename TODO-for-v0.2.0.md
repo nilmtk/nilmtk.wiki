@@ -2,8 +2,6 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
-* Implement some functions in Meter class that make use of Pipeline (to make sure the basic design works)
-  * Energy
 * Build and test Appliance, Building, ApplianceGroup etc... Focus very tightly on building the MVP to allow data to be loaded and fed to disaggregation code.  Only after this MVP has been implemented and tested, then write more stats functions etc.
 * Write tests for EnergyNode which actually test that it's getting its sums correct on power data with gaps (but that first needs to be processed by LocateGoodSections)
 * Test requirement checking in Pipeline (build a simple pipeline with a few nodes which add postconditions and make sure it does the right thing!)
