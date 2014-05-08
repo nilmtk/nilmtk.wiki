@@ -2,6 +2,8 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
+* Write Electricity class
+  * Implement code for finding proportion of energy submetered
 * Write Building class
 * Write Dataset class
 * Load REDD (need to consolidate metadata ideas)
