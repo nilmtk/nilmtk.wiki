@@ -7,11 +7,15 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
   * ApplianceGroup keeps a DataFrame with columns: dataset, building, type, instance, Appliance (obj).  (Or just keep a list?  The nice thing about keeping a list is that we can use exactly the same code no matter if we're grouping by appliance type or by category or whatever...)
   * have a `merge` method to allow multiple ApplianceGroups to be merged (basically the opposite of Select)
 * Load REDD (need to consolidate metadata ideas)
+  * Conversion script loads REDD as NILMTK in-mem structure and then dumps to disk using standard HDF dumper.
 * Disaggregate!!!
-* Build and test Appliance, Building, ApplianceGroup etc... Focus very tightly on building the MVP to allow data to be loaded and fed to disaggregation code.  Only after this MVP has been implemented and tested, then write more stats functions etc.
-* Write tests for EnergyNode which actually test that it's getting its sums correct on power data with gaps (but that first needs to be processed by LocateGoodSections)
-* Test requirement checking in Pipeline (build a simple pipeline with a few nodes which add postconditions and make sure it does the right thing!)
-* build code to select Appliances based on metadata etc
+  * Look at v0.1 examples of disaggregation.  Implement all pre-processing necessary
+  * copy over disaggregation algorithms
+  * cope over metrics algorithms
+* Port over stats functions
+* Load full appliance_types information from NILM Metadata.  Use inheritance.  Load into Appliance.appliance_types.
+* Load at least 2 datasets.
+* CSV export.
 
 ### Second iteration:
 
