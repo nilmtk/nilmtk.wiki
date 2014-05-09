@@ -3,6 +3,7 @@
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
 * Experiment with using Meter class to store appliances (see notes in notebook 'multiple_appliances_per_meter')
+* Change "good_sections" to "good_timeframes".
 * Create docs/ page describing HDF5 metadata
 * Change "EMeter" to "ElecMeter" or "ElectricityMeter".
 * Implement Mains.__eq__ in the hope that it fixes Digraph's ability to hash it
