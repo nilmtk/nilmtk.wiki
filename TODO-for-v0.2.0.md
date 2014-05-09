@@ -2,8 +2,6 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
-* Implement Mains.__eq__ in the hope that it fixes Digraph's ability to hash it
-* Use list to guarantee we always use attributes in the same order for hashing (in Mains and Appliance; can generalise between the two) 
 * Create docs/ page describing HDF5 metadata
 * Write Electricity class
   * Implement code for finding proportion of energy submetered
