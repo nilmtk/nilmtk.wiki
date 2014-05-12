@@ -2,8 +2,6 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
-* Create docs/ page describing HDF5 metadata
-* There's some confusion about whether to keep `ElectricityMeter.identifier` in metadata or not.  On disk, it will probably be held in `meterX.metadata`, although it could be kept in `meterX.identifier`?  Need to tidy up and reduce confusion between `ElectricityMeter.__init__` and `.load`.  Maybe, for testing, use a dummy DataStore?
 * Write Building class
 * Write Dataset class
 * Load REDD (need to consolidate metadata ideas)
@@ -12,6 +10,8 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
   * Look at v0.1 examples of disaggregation.  Implement all pre-processing necessary
   * copy over disaggregation algorithms
   * cope over metrics algorithms
+* Create docs/ page describing HDF5 metadata
+* There's some confusion about whether to keep `ElectricityMeter.identifier` in metadata or not.  On disk, it will probably be held in `meterX.metadata`, although it could be kept in `meterX.identifier`?  Need to tidy up and reduce confusion between `ElectricityMeter.__init__` and `.load`.  Maybe, for testing, use a dummy DataStore?
 * Port over stats functions
 * Load full appliance_types information from NILM Metadata.  Use inheritance.  Load into Appliance.appliance_types.
 * Load at least 2 datasets.
