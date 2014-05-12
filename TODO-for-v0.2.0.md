@@ -3,6 +3,7 @@
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
 * Create docs/ page describing HDF5 metadata
+* Probably shouldn't put redundant metadata into meters on disk.  e.g. building, dataset.  Instead infer these from HDF key.  And perhaps each meter object should just have a reference to its building which, in turn, has a ref to its dataset?
 * Write Building class
 * Write Dataset class
 * Load REDD (need to consolidate metadata ideas)
