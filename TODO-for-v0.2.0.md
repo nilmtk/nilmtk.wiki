@@ -5,6 +5,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 * Create docs/ page describing HDF5 metadata
 * Write Electricity class
   * Implement code for finding proportion of energy submetered
+* There's some confusion about whether to keep `ElectricityMeter.identifier` in metadata or not.  On disk, it will probably be held in `meterX.metadata`, although it could be kept in `meterX.identifier`?  Need to tidy up and reduce confusion between `ElectricityMeter.__init__` and `.load`.  Maybe, for testing, use a dummy DataStore?
 * Write Building class
 * Write Dataset class
 * Load REDD (need to consolidate metadata ideas)
