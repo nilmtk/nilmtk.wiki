@@ -3,6 +3,7 @@
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
 * Load REDD 
+  * finish REDDStore.  Start from map_redd_labels_to_nilmtk
   * Build REDDStore.  Do not bother implementing code to cope with multiple chunks, just assume we only ever load one chunk, and raise error if we try to load more chunks.
   * Test pulling data from REDD
   * write code to dump HDF to disk
