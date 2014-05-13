@@ -2,8 +2,7 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
-* Write Building class
-* Write Dataset class
+* building class needs to load metadata from HDF
 * Load REDD (need to consolidate metadata ideas)
   * Conversion script loads REDD as NILMTK in-mem structure and then dumps to disk using standard HDF dumper.
 * Disaggregate!!!
