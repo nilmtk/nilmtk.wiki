@@ -7,7 +7,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
   * Build REDDStore.  Do not bother implementing code to cope with multiple chunks, just assume we only ever load one chunk, and raise error if we try to load more chunks.
   * Test pulling data from REDD
   * write code to dump HDF to disk
-* handle multiple categories per appliance_type
+* MeterGroup.select must handle multiple categories per appliance_type, and meter metadata
 * Disaggregate!!!
   * Look at v0.1 examples of disaggregation.  Implement all pre-processing necessary
   * copy over disaggregation algorithms
