@@ -4,6 +4,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 
 * Load REDD 
   * `ElectricityMeter` needs to know how to get its `mains` set during loading.
+  * think more about this new idea to allow meters to have a 'category'.  Bad idea?
   * Test pulling data from REDD
   * write code to dump HDF to disk
 * better `__repr__` for DataSet, Building and Electric
@@ -11,8 +12,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 * Disaggregate!!!
   * Look at v0.1 examples of disaggregation.  Implement all pre-processing necessary
   * copy over disaggregation algorithms
-  * cope over metrics algorithms
-* There's some confusion about whether to keep `ElectricityMeter.identifier` in metadata or not.  On disk, it will probably be held in `meterX.metadata`, although it could be kept in `meterX.identifier`?  Need to tidy up and reduce confusion between `ElectricityMeter.__init__` and `.load`.  Maybe, for testing, use a dummy DataStore?
+  * copy over metrics algorithms
 * Port over stats functions
 * Load full appliance_types information from NILM Metadata.  Use inheritance.  Load into Appliance.appliance_types.
 * Load at least 2 datasets.
