@@ -10,6 +10,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
       * <strike>create a `pipeline._add_results_from_each_dataframe`</strike>
       * each stats node needs a `unify` method to add results from multiple channels.  Don't bother keeping info from each 'true' meter.  Instead pretend that we only have one meter.  So we expose `per_period` and `combined` as usual.
       * fold `Mains` class into `ElectricityMeter`.  Refactor tests.
+      * write new tests which load a meter with multiple tables and run some stats through the pipeline.
       * Advantages of this approach: 1) fairly simple. 2) single code base can handle 'normal' meters, dual-supply mains, dual-supply appliances, 3-phase.
       * Disadvantages: breaks the one-to-one mapping between `ElectricityMeter` objects and physical meters.  Maybe think of another name for the class?  'MeterModule'?  I think I'll stick with 'ElectricityMeter' and just live with the fact that there isn't a 1:1 mapping.
 * have a think about merging `Electricity` class into `MeterGroup`.
