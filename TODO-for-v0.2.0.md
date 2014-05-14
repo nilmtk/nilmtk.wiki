@@ -3,7 +3,6 @@
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
 * Load REDD 
-  * set appliance instance!
   * `ElectricityMeter` needs to know how to get its `mains` set during loading.
   * think more about this new idea to allow meters to have a 'category'.  Bad idea?
   * Test pulling data from REDD
