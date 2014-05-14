@@ -4,6 +4,14 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 
 * Load REDD 
   * `ElectricityMeter` needs to know how to get its `mains` set during loading.
+    * Thinking about `Mains` and `DualSupply`. The simplest thing might be to:
+      * get rid of `Mains` class
+      * allow `ElectricityMeter` to store a list of keys
+      * modify `pipeline.run()` so it iterates over keys
+      * create a `pipeline._add_results_from_each_dataframe`
+      * each stats node needs an `add` method to add results from multiple channels.
+      * Advantages of this approach: 1) fairly simple. 2) single code base can handle 'normal' meters, dual-supply mains, dual-supply appliances, 3-phase.
+      * Disadvantages: breaks the one-to-one mapping between `ElectricityMeter` objects and physical meters.  Maybe think of another name for the class?  'MeterModule'?  I think I'll stick with 'ElectricityMeter' and just live with the fact that there isn't a 1:1 mapping.
   * think more about this new idea to allow meters to have a 'category'.  Bad idea?
   * Test pulling data from REDD
   * write code to dump HDF to disk
