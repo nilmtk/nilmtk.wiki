@@ -13,6 +13,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
       * Advantages of this approach: 1) fairly simple. 2) single code base can handle 'normal' meters, dual-supply mains, dual-supply appliances, 3-phase.
       * Disadvantages: breaks the one-to-one mapping between `ElectricityMeter` objects and physical meters.  Maybe think of another name for the class?  'MeterModule'?  I think I'll stick with 'ElectricityMeter' and just live with the fact that there isn't a 1:1 mapping.
 * have a think about merging `Electricity` class into `MeterGroup`.
+* really not sure ElectricityMeter should store a `mains` attribute.  Perhaps we should just pass that into any functions which require knowledge of what mains is doing?
 * Disaggregate!!!
   * Look at v0.1 examples of disaggregation.  Implement all pre-processing necessary
   * copy over disaggregation algorithms
