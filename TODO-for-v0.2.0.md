@@ -20,6 +20,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 ### Second iteration:
 
 * Load one complete dataset, with metadata (probably REDD or UK-DALE)
+* MeterGroup.select should look at meter metadata (e.g. floor) as well as appliance metadata
 * Automatically chunk up large datasets so we don't try to load too much into mem.
 * Nodes need to specify which measurements to load
 * Implement a MVP of a Pipeline node for writing data back to disk.
