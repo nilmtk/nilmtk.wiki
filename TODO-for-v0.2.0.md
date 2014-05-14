@@ -3,11 +3,10 @@
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
 * Load REDD 
-  * finish REDDStore.  Start from map_redd_labels_to_nilmtk
-  * Build REDDStore.  Do not bother implementing code to cope with multiple chunks, just assume we only ever load one chunk, and raise error if we try to load more chunks.
+  * `MeterGroup` needs to load Appliances from metadata.appliances for each meter.
   * Test pulling data from REDD
   * write code to dump HDF to disk
-* better __repr__ for DataSet, Building and Electric
+* better `__repr__` for DataSet, Building and Electric
 * MeterGroup.select must handle multiple categories per appliance_type, and meter metadata
 * Disaggregate!!!
   * Look at v0.1 examples of disaggregation.  Implement all pre-processing necessary
