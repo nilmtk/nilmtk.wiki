@@ -5,8 +5,8 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 * Load REDD 
   * `ElectricityMeter` needs to know how to get its `mains` set during loading.
     * Thinking about `Mains` and `DualSupply`. The simplest thing might be to:
-      * allow `ElectricityMeter` to store a list of keys
-      * modify `pipeline.run()` so it iterates over keys
+      * <strike>allow `ElectricityMeter` to store a list of keys</strike>
+      * <strike>modify `pipeline.run()` so it iterates over keys</strike>
       * <strike>create a `pipeline._add_results_from_each_dataframe`</strike>
       * each stats node needs a `unify` method to add results from multiple channels.  Don't bother keeping info from each 'true' meter.  Instead pretend that we only have one meter.  So we expose `per_period` and `combined` as usual.
       * fold `Mains` class into `ElectricityMeter`.  Refactor tests.
