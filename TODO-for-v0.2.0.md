@@ -3,7 +3,6 @@
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
 * Load REDD 
-  * `MeterGroup` needs to load Appliances from metadata.appliances for each meter.
   * `ElectricityMeter` needs to know how to get its `mains` set during loading.
   * Test pulling data from REDD
   * write code to dump HDF to disk
