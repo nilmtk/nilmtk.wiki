@@ -2,6 +2,8 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
+* Rename ElectricityMeter -> ElecMeter.  Still as easy to ready but much easier to type!
+* Meter objects can contain multiple 'physical meters' (they share metadata).  This is for dual-supply.
 * Load REDD 
   * `ElectricityMeter` needs to know how to get its `mains` set during loading.
     * Thinking about `Mains` and `DualSupply`. The simplest thing might be to:
