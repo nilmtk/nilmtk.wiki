@@ -5,7 +5,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 * Rename ElectricityMeter -> ElecMeter.  Still as easy to ready but much easier to type!
 * `ElecMeter` objects can contain multiple `Sensors` (they share metadata).  This is for dual-supply, 3-phase etc.  Remove idea of 'additional_channels'
 * changes to make NILMTK comply with NILM MEtadata:
-  * meter_devices:measurements is where we store measurement limits in metadata
+  * meter_devices:measurements is a list of dicts, not a list of Measrement objects.  Need to convert to Measurement objects on load.
 * Load REDD 
   * `ElectricityMeter` needs to know how to get its `mains` set during loading.
     * Thinking about `Mains` and `DualSupply`. The simplest thing might be to:
