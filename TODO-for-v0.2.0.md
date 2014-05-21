@@ -3,7 +3,6 @@
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
 * If I stick with using dict for elec_meters then change poster and paper.
-* have a think about merging `Electricity` class into `MeterGroup`.
 * Load REDD 
   * `ElectricityMeter` needs to know how to get its `mains` set during loading.
     * Thinking about `Mains` and `DualSupply`. The simplest thing might be to:
