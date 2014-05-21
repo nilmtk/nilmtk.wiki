@@ -2,8 +2,6 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
-* changes to make NILMTK comply with NILM Metadata:
-  * we're no longer storing `dataset`, `building` etc in ElecMeter.  Maybe this argues again for having a separate `identifier` property of ElecMeter?
 * change building/electric to building/elec (to harmonise with ElecMeter)
 * If I stick with using dict for elec_meters then change poster and paper.
 * have a think about merging `Electricity` class into `MeterGroup`.
