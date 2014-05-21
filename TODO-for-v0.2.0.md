@@ -8,6 +8,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
   * meter_devices:measurements is a list of dicts, not a list of Measrement objects.  Need to convert to Measurement objects on load.
   * dominant_appliance is I think stored in Appliance, right?
   * need to remove doc strings describing metadata from NILMTK and link to relevant documentation.
+  * we're no longer storing `dataset`, `building` etc in ElecMeter.
 * Load REDD 
   * `ElectricityMeter` needs to know how to get its `mains` set during loading.
     * Thinking about `Mains` and `DualSupply`. The simplest thing might be to:
