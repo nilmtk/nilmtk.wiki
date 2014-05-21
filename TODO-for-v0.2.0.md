@@ -2,7 +2,6 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
-* change building/electric to building/elec (to harmonise with ElecMeter)
 * If I stick with using dict for elec_meters then change poster and paper.
 * have a think about merging `Electricity` class into `MeterGroup`.
 * Load REDD 
