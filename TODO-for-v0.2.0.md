@@ -3,6 +3,10 @@
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
 * changes to make NILMTK comply with NILM Metadata:
+  * in ElecMeter metadata:
+    * rename `preprocessing` to `preprocessing_applied`
+    * add `statistics` for `good_sections` and `energy` etc
+    * do not store `good_sections_located` and `energy_computed`; infer these from the presence in statistics.
   * need to remove doc strings describing metadata from NILMTK and link to relevant documentation.
   * we're no longer storing `dataset`, `building` etc in ElecMeter.
 * If I stick with using dict for elec_meters then change poster and paper.
