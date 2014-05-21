@@ -4,6 +4,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 
 * changes to make NILMTK comply with NILM Metadata:
   * possible change to both NILM Metadata and NILMTK: maybe elec_meters should be a dict not a list?
+    * yes, I think this is a good idea.  Change MeterGroup.load; change NILM Metadata docs.
   * meter_devices:measurements is a list of dicts, not a list of Measrement objects.  Need to convert to Measurement objects on load.
   * dominant_appliance is I think stored in Appliance, right?
   * need to remove doc strings describing metadata from NILMTK and link to relevant documentation.
