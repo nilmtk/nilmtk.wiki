@@ -2,9 +2,8 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
-* If I stick with using dict for elec_meters then change poster and paper.
 * Load REDD 
-  * `ElectricityMeter` needs to know how to get its `mains` set during loading.
+  * `ElecMeter` needs to know how to get its `mains` set during loading.
     * Thinking about `Mains` and `DualSupply`. The simplest thing might be to:
       * <strike>allow `ElectricityMeter` to store a list of keys</strike>
       * <strike>modify `pipeline.run()` so it iterates over keys</strike>
