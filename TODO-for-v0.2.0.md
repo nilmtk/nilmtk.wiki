@@ -3,7 +3,6 @@
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
 * changes to make NILMTK comply with NILM Metadata:
-  * dominant_appliance is I think stored in Appliance, right?
   * need to remove doc strings describing metadata from NILMTK and link to relevant documentation.
   * we're no longer storing `dataset`, `building` etc in ElecMeter.
 * If I stick with using dict for elec_meters then change poster and paper.
