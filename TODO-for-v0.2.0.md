@@ -10,6 +10,8 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
   * need to remove doc strings describing metadata from NILMTK and link to relevant documentation.
   * we're no longer storing `dataset`, `building` etc in ElecMeter.
 * If I stick with using dict for elec_meters then change poster and paper.
+* in `ElectricityMeter`, don't put `device` into metadata, instead have a `device` property.  This will require some refactoring of Pipeline.
+* have a think about merging `Electricity` class into `MeterGroup`.
 * Load REDD 
   * `ElectricityMeter` needs to know how to get its `mains` set during loading.
     * Thinking about `Mains` and `DualSupply`. The simplest thing might be to:
@@ -23,7 +25,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
       * write new tests which load a meter with multiple tables and run some stats through the pipeline.
       * Advantages of this approach: 1) fairly simple. 2) single code base can handle 'normal' meters, dual-supply mains, dual-supply appliances, 3-phase.
       * Disadvantages: breaks the one-to-one mapping between `ElectricityMeter` objects and physical meters.  Maybe think of another name for the class?  'MeterModule'?  I think I'll stick with 'ElectricityMeter' and just live with the fact that there isn't a 1:1 mapping.
-* have a think about merging `Electricity` class into `MeterGroup`.
+
 * Disaggregate!!!
   * Look at v0.1 examples of disaggregation.  Implement all pre-processing necessary
   * copy over disaggregation algorithms
@@ -33,7 +35,6 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 * Test pulling data from REDD
 * write code to dump HDF to disk
 * better `__repr__` for DataSet, Building and Electric
-* in `ElectricityMeter`, don't put `device` into metadata, instead have a `device` property.  This will require some refactoring of Pipeline.
 * MeterGroup.select must handle multiple categories per appliance_type, and meter metadata
 * Load full appliance_types information from NILM Metadata.  Use inheritance.  Load into Appliance.appliance_types.
 * Load at least 2 datasets.
