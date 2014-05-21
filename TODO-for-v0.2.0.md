@@ -15,8 +15,8 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
       * <strike>allow `ElectricityMeter` to store a list of keys</strike>
       * <strike>modify `pipeline.run()` so it iterates over keys</strike>
       * <strike>create a `pipeline._add_results_from_each_dataframe`</strike>
-      * fold `Mains` class into `ElectricityMeter`.  Refactor tests.
-      * really not sure ElectricityMeter should store a `mains` attribute.  Perhaps we should just pass that into any functions which require knowledge of what mains is doing?
+      * <strike>fold `Mains` class into `ElectricityMeter`.  Refactor tests.</strike>
+      * <strike>really not sure ElectricityMeter should store a `mains` attribute.  Perhaps we should just pass that into any functions which require knowledge of what mains is doing?</strike>
       * modify REDDStore so it loads dual-supply appliances with dual keys.
       * each stats node needs a `unify` method to add results from multiple channels.  Don't bother keeping info from each 'true' meter.  Instead pretend that we only have one meter.  So we expose `per_period` and `combined` as usual.  Done for `EnergyResults`.  Need to use same pattern for other stats.
       * write new tests which load a meter with multiple tables and run some stats through the pipeline.
