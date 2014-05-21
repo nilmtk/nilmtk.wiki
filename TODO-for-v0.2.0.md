@@ -6,6 +6,8 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 * `ElecMeter` objects can contain multiple `Sensors` (they share metadata).  This is for dual-supply, 3-phase etc.  Remove idea of 'additional_channels'
 * changes to make NILMTK comply with NILM MEtadata:
   * meter_devices:measurements is a list of dicts, not a list of Measrement objects.  Need to convert to Measurement objects on load.
+  * dominant_appliance is I think stored in Appliance, right?
+  * need to remove doc strings describing metadata from NILMTK and link to relevant documentation.
 * Load REDD 
   * `ElectricityMeter` needs to know how to get its `mains` set during loading.
     * Thinking about `Mains` and `DualSupply`. The simplest thing might be to:
