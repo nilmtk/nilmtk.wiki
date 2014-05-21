@@ -8,7 +8,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
     * add `statistics` for `good_sections` and `energy` etc
     * do not store `good_sections_located` and `energy_computed`; infer these from the presence in statistics.
   * need to remove doc strings describing metadata from NILMTK and link to relevant documentation.
-  * we're no longer storing `dataset`, `building` etc in ElecMeter.
+  * we're no longer storing `dataset`, `building` etc in ElecMeter.  Maybe this argues again for having a separate `identifier` property of ElecMeter?
 * If I stick with using dict for elec_meters then change poster and paper.
 * in `ElectricityMeter`, don't put `device` into metadata, instead have a `device` property.  This will require some refactoring of Pipeline.
 * have a think about merging `Electricity` class into `MeterGroup`.
