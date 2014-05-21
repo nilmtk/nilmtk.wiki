@@ -2,7 +2,6 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
-* `ElecMeter` objects can contain multiple `Sensors` (they share metadata).  This is for dual-supply, 3-phase etc.  Remove idea of 'additional_channels'
 * changes to make NILMTK comply with NILM Metadata:
   * ElecMeter metadata is not stored with sensor data but is stored with Building
   * meter_devices:measurements is a list of dicts, not a list of Measrement objects.  Need to convert to Measurement objects on load.
