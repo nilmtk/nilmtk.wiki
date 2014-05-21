@@ -3,7 +3,6 @@
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
 * changes to make NILMTK comply with NILM Metadata:
-  * meter_devices:measurements is a list of dicts, not a list of Measrement objects.  Need to convert to Measurement objects on load.
   * dominant_appliance is I think stored in Appliance, right?
   * need to remove doc strings describing metadata from NILMTK and link to relevant documentation.
   * we're no longer storing `dataset`, `building` etc in ElecMeter.
@@ -47,3 +46,4 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 * Maybe port TimeFrame to Pandas so Pandas can have  Periods with arbitrary start and end dates 
 * Consider this problem: say we're using data from my (Jack's) house.  We know that there are lights which are directly connected to the lighting circuit; and there is also another meter downstream of the lighting circuit (the kitchen lights).  Maybe we need a function which returns the power demand for a selected meter; minus the power demand of any immediately downstream meters.  Before implementing this, I need to think if this would actually ever be required.
 * implement the import and export of learnt appliance models using the NILM Metadata `[appliance model](https://github.com/nilmtk/nilm_metadata/blob/master/schema/appliance_model.json)' schema.
+* meter_devices:measurements is a list of dicts, not a list of Measrement objects.  Need to convert to Measurement objects on load.
