@@ -6,6 +6,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
   * Look at v0.1 examples of disaggregation.  Implement all pre-processing necessary
 
 ```python
+import nilmtk.preprocessing.electricity.building as prepb
 def preprocess_redd(building):
     building.utility.electric = building.utility.electric.sum_split_supplies()
     building = prepb.downsample(building, rule='1T')
