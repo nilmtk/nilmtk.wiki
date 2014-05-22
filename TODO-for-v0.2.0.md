@@ -25,7 +25,6 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 * Test pulling data from REDD
 * write code to dump HDF to disk
 * better `__repr__` for DataSet, Building and Electric
-* Look at warnings produced when doing `proportion_of_energy_submetered` on REDD
 * MeterGroup.select must handle multiple categories per appliance_type, and meter metadata
 * Load full appliance_types information from NILM Metadata.  Use inheritance.  Load into Appliance.appliance_types.
 * Load at least 2 datasets.
