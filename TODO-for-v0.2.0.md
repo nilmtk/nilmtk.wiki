@@ -10,7 +10,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
       * <strike>create a `pipeline._add_results_from_each_dataframe`</strike>
       * <strike>fold `Mains` class into `ElectricityMeter`.  Refactor tests.</strike>
       * <strike>really not sure ElectricityMeter should store a `mains` attribute.  Perhaps we should just pass that into any functions which require knowledge of what mains is doing?</strike>
-      * modify REDDStore so it loads dual-supply appliances with dual keys.
+      * <strike>modify REDDStore so it loads dual-supply appliances with dual keys.</strike>
       * each stats node needs a `unify` method to add results from multiple channels.  Don't bother keeping info from each 'true' meter.  Instead pretend that we only have one meter.  So we expose `per_period` and `combined` as usual.  Done for `EnergyResults`.  Need to use same pattern for other stats.
       * write new tests which load a meter with multiple tables and run some stats through the pipeline.
       * Advantages of this approach: 1) fairly simple. 2) single code base can handle 'normal' meters, dual-supply mains, dual-supply appliances, 3-phase.
@@ -25,6 +25,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 * Test pulling data from REDD
 * write code to dump HDF to disk
 * better `__repr__` for DataSet, Building and Electric
+* Look at warnings produced when doing `proportion_of_energy_submetered` on REDD
 * MeterGroup.select must handle multiple categories per appliance_type, and meter metadata
 * Load full appliance_types information from NILM Metadata.  Use inheritance.  Load into Appliance.appliance_types.
 * Load at least 2 datasets.
