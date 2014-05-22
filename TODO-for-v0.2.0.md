@@ -3,46 +3,8 @@
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
 * Disaggregate!!!
-  * Look at v0.1 examples of disaggregation.  Implement all pre-processing necessary
-
-Here's Nipun's code from NILMTK v0.1:
-
-```python
-import nilmtk.preprocessing.electricity.building as prepb
-def preprocess_redd(building):
-    building.utility.electric = building.utility.electric.sum_split_supplies()
-    building = prepb.downsample(building, rule='1T')
-    building = prepb.fill_appliance_gaps(building)
-    building = prepb.drop_missing_mains(building)
-    building = prepb.make_common_index(building)
-    building.utility.electric.mains[(1,1)].rename(columns={Measurement('power','apparent'): Measurement('power','active')}, inplace=True)
-    building = prepb.filter_contribution_less_than_x(building, x=5)
-   
-    return building
-```
-
-maybe something like this is the way to go for v0.2:
-
-```python
-mains_good_sections = find good sections in mains
-for submeter in elec.submeters():
-    # building = prepb.filter_contribution_less_than_x(building, x=5)
-    if submeter.contribution(mains_energy) < 5:
-        continue
-    power_series = submeter.power_series(mains_good_sections)
-    power_series = power_series.resample('1T') # need to make sure 
-    # resample stays in sync with mains power_series.  Maybe want reindex???
-    # If we're careful then I think we can get power_series with index
-    # in common with mains, without having to post-process it
-    # like prepb.make_common_index(building)
-    insert zeros
-    fill forwards
-    yield processed Series for disaggregator.train()
-```
-
-
-  * copy over disaggregation algorithms
-  * copy over metrics algorithms
+  * port over disaggregation algorithms
+  * port over metrics algorithms
 * Port over stats functions
 * think more about this new idea to allow meters to have a 'category'.  Bad idea?
 * Test pulling data from REDD
