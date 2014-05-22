@@ -4,6 +4,20 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 
 * Disaggregate!!!
   * Look at v0.1 examples of disaggregation.  Implement all pre-processing necessary
+
+```python
+def preprocess_redd(building):
+    building.utility.electric = building.utility.electric.sum_split_supplies()
+    building = prepb.downsample(building, rule='1T')
+    building = prepb.fill_appliance_gaps(building)
+    building = prepb.drop_missing_mains(building)
+    building = prepb.make_common_index(building)
+    building.utility.electric.mains[(1,1)].rename(columns={Measurement('power','apparent'): Measurement('power','active')}, inplace=True)
+    building = prepb.filter_contribution_less_than_x(building, x=5)
+   
+    return building
+```
+
   * copy over disaggregation algorithms
   * copy over metrics algorithms
 * Port over stats functions
