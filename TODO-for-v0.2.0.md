@@ -5,6 +5,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 * metadata for WikiEnergy importer
 * ElecMeter only stores a single table.  For dual-supply appliances and split-phase mains, use MeterGroup.
 * Convert REDD importer to simple one-shot conversion script
+* automatically add 'dataset' name to buildings and meters on import
 * write docs for converting a dataset.
 * Disaggregate!!!
   * port over disaggregation algorithms
