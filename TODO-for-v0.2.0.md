@@ -2,10 +2,7 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
-* test appliance with multiple meters
 * metadata for WikiEnergy importer
-* ElecMeter only stores a single table.  For dual-supply appliances and split-phase mains, use MeterGroup.
-* Maybe the dataset loading mechanics could be simplified by having a 'set_of_buildings' in DataSet?  What about tracebase?  The current implementation is actually fairly minimal.
 * Convert REDD importer to simple one-shot conversion script
 * automatically add 'dataset' name to buildings and meters on import
 * write docs for converting a dataset.
