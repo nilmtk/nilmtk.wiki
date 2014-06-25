@@ -2,8 +2,10 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
-* metadata for WikiEnergy importer
 * Convert REDD importer to simple one-shot conversion script
+* modify code to handle new metadata schema
+  * meters no longer have a 'category'
+* metadata for WikiEnergy importer
 * automatically add 'dataset' name to buildings and meters on import
 * write docs for converting a dataset.
 * Disaggregate!!!
