@@ -2,6 +2,7 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
+* can't use tuples / namedtuples as column labels.  Instead use hierarchical indicies???
 * rename TimeFrame to Interval
 * Convert REDD importer to simple one-shot conversion script
 * modify code to handle new metadata schema
