@@ -3,27 +3,25 @@
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
 * can't use tuples / namedtuples as column labels.  Instead use hierarchical indicies???  [See this issue](https://github.com/nilmtk/nilmtk/issues/128#issuecomment-47367866)
-* rename TimeFrame to Interval
 * Convert REDD importer to simple one-shot conversion script
 * modify code to handle new metadata schema
   * meters no longer have a 'category'
-* metadata for WikiEnergy importer
-* automatically add 'dataset' name to buildings and meters on import
 * write docs for converting a dataset.
 * Disaggregate!!!
   * port over disaggregation algorithms
   * port over metrics algorithms
 * Port over stats functions
-* think more about this new idea to allow meters to have a 'category'.  Bad idea?
-* better `__repr__` for DataSet, Building and Electric
 * MeterGroup.select must handle multiple categories per appliance_type, and meter metadata
 * Load full appliance_types information from NILM Metadata.  Use inheritance.  Load into Appliance.appliance_types.
-* LocateGoodSectionsResults (and any new stats) need a `unify` method to add results from multiple channels.  Don't bother keeping info from each 'true' meter.  Instead pretend that we only have one meter.  So we expose `per_period` and `combined` as usual.  Done for `EnergyResults`.  Need to use same pattern for other stats.
+* LocateGoodSectionsResults (and any new stats) need a `unify` method to add results from multiple channels.  Don't bother keeping info from each 'true' meter.  Instead pretend that we only have one meter.  So we expose `per_period` and `combined` as usual.  Done for `EnergyResults` although it needs to be re-written now that we use meterGroup, not multiple sensors per meter.  Need to use same pattern for other stats.
 * write new tests which load a meter with multiple tables and run some stats through the pipeline.
 * write more dataset converters
+* metadata for WikiEnergy importer
+* better `__repr__` for DataSet, Building and Electric
 
 ### Second iteration:
 
+* rename TimeFrame to Interval
 * Automatically chunk up large datasets so we don't try to load too much into mem.
 * CSV export
 * MeterGroup.select should look at meter metadata (e.g. floor) as well as appliance metadata
