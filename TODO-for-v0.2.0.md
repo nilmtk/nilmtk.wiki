@@ -3,7 +3,7 @@
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
 * Convert REDD importer to simple one-shot conversion script
-  * Then add link from NILM Metadata docs and README to full REDD example.
+  * finish NILM MEtadata YAML to HDF5 converter and use it in REDD.  See TODO at top of convert_redd.py
 * can't use tuples / namedtuples as column labels.  Instead use hierarchical indicies???  [See this issue](https://github.com/nilmtk/nilmtk/issues/128#issuecomment-47367866)
   * search code (and tests and generate_test_data) for any Power or Energy classes and change these
   * remove measurements.py
