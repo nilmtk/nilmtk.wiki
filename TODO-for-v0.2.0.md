@@ -5,7 +5,7 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 * Convert REDD importer to simple one-shot conversion script
   * Then add link from NILM Metadata docs and README to full REDD example.
 * can't use tuples / namedtuples as column labels.  Instead use hierarchical indicies???  [See this issue](https://github.com/nilmtk/nilmtk/issues/128#issuecomment-47367866)
-  * search code for any Power or Energy classes and change these
+  * search code (and tests and generate_test_data) for any Power or Energy classes and change these
   * remove measurements.py
   * add documentation
   * update WikiEnergy converter script
