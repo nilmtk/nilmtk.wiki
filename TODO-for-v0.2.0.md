@@ -2,14 +2,14 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
+* Load full appliance_types information from NILM Metadata.  Use inheritance.  Load into Appliance.appliance_types.
+* MeterGroup.select must handle multiple categories per appliance_type, and meter metadata
 * modify code to handle new metadata schema
   * meters no longer have a 'category'
 * Disaggregate!!!
   * port over disaggregation algorithms
   * port over metrics algorithms
 * Port over stats functions
-* MeterGroup.select must handle multiple categories per appliance_type, and meter metadata
-* Load full appliance_types information from NILM Metadata.  Use inheritance.  Load into Appliance.appliance_types.
 * LocateGoodSectionsResults (and any new stats) need a `unify` method to add results from multiple channels.  Don't bother keeping info from each 'true' meter.  Instead pretend that we only have one meter.  So we expose `per_period` and `combined` as usual.  Done for `EnergyResults` although it needs to be re-written now that we use meterGroup, not multiple sensors per meter.  Need to use same pattern for other stats.
 * write new tests which load a meter with multiple tables and run some stats through the pipeline.
 * write more dataset converters
