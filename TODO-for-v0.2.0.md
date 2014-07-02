@@ -10,7 +10,6 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 * LocateGoodSectionsResults (and any new stats) need a `unify` method to add results from multiple channels.  Don't bother keeping info from each 'true' meter.  Instead pretend that we only have one meter.  So we expose `per_period` and `combined` as usual.  Done for `EnergyResults` although it needs to be re-written now that we use meterGroup, not multiple sensors per meter.  Need to use same pattern for other stats.
 * write new tests which load a meter with multiple tables and run some stats through the pipeline.
 * write more dataset converters
-* metadata for WikiEnergy importer
 * better `__repr__` for DataSet, Building and Electric
 
 ### Second iteration:
