@@ -4,8 +4,6 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 
 * Load full appliance_types information from NILM Metadata.  Use inheritance.  Load into Appliance.appliance_types.
 * MeterGroup.select must handle multiple categories per appliance_type, and meter metadata
-* modify code to handle new metadata schema
-  * meters no longer have a 'category'
 * Disaggregate!!!
   * port over disaggregation algorithms
   * port over metrics algorithms
