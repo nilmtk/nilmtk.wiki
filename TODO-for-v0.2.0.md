@@ -2,6 +2,8 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
+* Do we really need to add df.timeframe in dataset converter?  Couldn't we do this in DataStore?
+* write docs for converting a dataset.  Tweet.  Tell Oli and Stephen. 
 * can't use tuples / namedtuples as column labels.  Instead use hierarchical indicies???  [See this issue](https://github.com/nilmtk/nilmtk/issues/128#issuecomment-47367866)
   * search code (and tests and generate_test_data) for any Power or Energy classes and change these
   * remove measurements.py
@@ -9,7 +11,6 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
   * update WikiEnergy converter script
 * modify code to handle new metadata schema
   * meters no longer have a 'category'
-* write docs for converting a dataset.
 * Disaggregate!!!
   * port over disaggregation algorithms
   * port over metrics algorithms
