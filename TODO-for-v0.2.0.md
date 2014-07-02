@@ -2,8 +2,7 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
-* Load full appliance_types information from NILM Metadata.  Use inheritance.  Load into Appliance.appliance_types.
-* MeterGroup.select must handle multiple categories per appliance_type, and meter metadata
+* MeterGroup.select must handle meter metadata ????  (I don't think I need to do this???)
 * Disaggregate!!!
   * port over disaggregation algorithms
   * port over metrics algorithms
