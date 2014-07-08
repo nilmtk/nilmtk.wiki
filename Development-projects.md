@@ -22,5 +22,6 @@ Before getting started on coding, please see our page on [development and coding
 * find and list useful power data from public data sharing sites like Xively etc
 * create a database of appliances / meters for use with the nilmtk metadata
 * tackle any open issue on [the issue queue](https://github.com/nilmtk/nilmtk/issues)!
-* write lots of documentation!
+* write NILMTK documentation!
   * including a "Beginners' Guide to NILM"
+* write NILMTK tests (a great way to get to know NILMTK)
