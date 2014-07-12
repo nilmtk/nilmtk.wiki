@@ -2,6 +2,11 @@
 * do proper git merge 
 * docs on adding new disagg algo, adding new metrics, point from dev docs to v0.1 code 
 
+Functions described in docs that could be implemented easily in code : 
+* select top k appliances 
+* Fill appliance gaps 
+* activity distribution 
+
 
 * train_test_split (see nilmtk.cross_validation.train_test_split in v0.1)
 * load only required measurements
