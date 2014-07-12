@@ -13,6 +13,9 @@
 * LocateGoodSectionsResults (and any new stats) need a `unify` method to add results from multiple channels.  Don't bother keeping info from each 'true' meter.  Instead pretend that we only have one meter.  So we expose `per_period` and `combined` as usual.  Done for `EnergyResults` although it needs to be re-written now that we use meterGroup, not multiple sensors per meter.  Need to use same pattern for other stats.
 * write more dataset converters
 
+* Docs:
+  * describe measurements
+
 
 * CSV export
 * Nodes need to specify which measurements to load
