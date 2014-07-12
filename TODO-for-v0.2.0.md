@@ -2,21 +2,24 @@
 
 Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
 
-* MeterGroup.select must handle meter metadata ????  (I don't think I need to do this???)
+* train_test_split (see nilmtk.cross_validation.train_test_split in v0.1)
+* load only required measurements
+* automatically decide size of chunk
+* Do we still need Hashable?  Try making ElecMeter and Appliance
+  inherit from Object.
+* stats.totalenergy._energy_for_chunk looks wasteful. Why not, for
+  each AC type, find cumulative energy > energy > power and then
+  only run _energy_for_power_series on one column per AC type.
 * Disaggregate!!!
-  * port over disaggregation algorithms
-  * port over metrics algorithms
-* Port over stats functions
+  * port over FHMM
+  * port over remaining metrics functions
+* Port remaining over stats functions
 * LocateGoodSectionsResults (and any new stats) need a `unify` method to add results from multiple channels.  Don't bother keeping info from each 'true' meter.  Instead pretend that we only have one meter.  So we expose `per_period` and `combined` as usual.  Done for `EnergyResults` although it needs to be re-written now that we use meterGroup, not multiple sensors per meter.  Need to use same pattern for other stats.
-* write new tests which load a meter with multiple tables and run some stats through the pipeline.
 * write more dataset converters
-* better `__repr__` for DataSet, Building and Electric
 
 ### Second iteration:
 
-* Automatically chunk up large datasets so we don't try to load too much into mem.
 * CSV export
-* MeterGroup.select should look at meter metadata (e.g. floor) as well as appliance metadata
 * Nodes need to specify which measurements to load
 * Maybe port TimeFrame to Pandas so Pandas can have Periods with arbitrary start and end dates 
 * Consider this problem: say we're using data from my (Jack's) house.  We know that there are lights which are directly connected to the lighting circuit; and there is also another meter downstream of the lighting circuit (the kitchen lights).  Maybe we need a function which returns the power demand for a selected meter; minus the power demand of any immediately downstream meters.  Before implementing this, I need to think if this would actually ever be required.
