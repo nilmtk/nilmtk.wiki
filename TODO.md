@@ -7,6 +7,8 @@ Functions described in docs that could be implemented easily in code :
 * Fill appliance gaps 
 * activity distribution 
 
+... 
+
 
 * train_test_split (see nilmtk.cross_validation.train_test_split in v0.1)
 * load only required measurements
