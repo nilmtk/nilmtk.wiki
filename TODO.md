@@ -1,3 +1,7 @@
+
+* remove out of data wiki pages and notebooks 
+* do proper git merge 
+
 * train_test_split (see nilmtk.cross_validation.train_test_split in v0.1)
 * load only required measurements
 * automatically decide size of chunk
