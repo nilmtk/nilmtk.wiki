@@ -1,7 +1,3 @@
-### First iteration
-
-Basic aim is to build, as quickly as possible, the minimum viable product (MVP) to allow the new architecture to deliver processed data to the disaggregation code.
-
 * train_test_split (see nilmtk.cross_validation.train_test_split in v0.1)
 * load only required measurements
 * automatically decide size of chunk
@@ -17,10 +13,14 @@ Basic aim is to build, as quickly as possible, the minimum viable product (MVP) 
 * LocateGoodSectionsResults (and any new stats) need a `unify` method to add results from multiple channels.  Don't bother keeping info from each 'true' meter.  Instead pretend that we only have one meter.  So we expose `per_period` and `combined` as usual.  Done for `EnergyResults` although it needs to be re-written now that we use meterGroup, not multiple sensors per meter.  Need to use same pattern for other stats.
 * write more dataset converters
 
-### Second iteration:
 
 * CSV export
 * Nodes need to specify which measurements to load
 * Maybe port TimeFrame to Pandas so Pandas can have Periods with arbitrary start and end dates 
 * Consider this problem: say we're using data from my (Jack's) house.  We know that there are lights which are directly connected to the lighting circuit; and there is also another meter downstream of the lighting circuit (the kitchen lights).  Maybe we need a function which returns the power demand for a selected meter; minus the power demand of any immediately downstream meters.  Before implementing this, I need to think if this would actually ever be required.
 * implement the import and export of learnt appliance models using the NILM Metadata `[appliance model](https://github.com/nilmtk/nilm_metadata/blob/master/schema/appliance_model.json)' schema.
+
+* High Freq
+* Better algos
+* Hart's algos
+* More tests
