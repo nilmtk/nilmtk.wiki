@@ -1,5 +1,5 @@
 * remove out of data wiki pages and notebooks 
-* do proper git merge 
+* do proper git merge https://coderwall.com/p/mcrwag
 * docs on adding new disagg algo, adding new metrics, point from dev docs to v0.1 code 
 
 Functions described in docs that could be implemented easily in code : 
@@ -7,7 +7,9 @@ Functions described in docs that could be implemented easily in code :
 * Fill appliance gaps 
 * activity distribution 
 
-Consider defining metadata defaults e.g if upstream isn't set then default to 0. And meter devices could have a "defsult_for_uostream"  setting 
+Consider defining metadata defaults e.g if upstream isn't set then default to 0. And meter devices could have a "defsult_for_upstream"  setting 
+
+Blog. Background. Plans for future features. No plans for big architectural changes to the core. Instead focus on polishing the core. 
 
 ... 
 
