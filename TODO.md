@@ -7,6 +7,8 @@ Functions described in docs that could be implemented easily in code :
 * Fill appliance gaps 
 * activity distribution 
 
+Consider defining metadata defaults e.g if upstream isn't set then default to 0. And meter devices could have a "defsult_for_uostream"  setting 
+
 ... 
 
 
