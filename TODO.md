@@ -1,5 +1,5 @@
 * remove out of data wiki pages and notebooks 
-* do proper git merge https://coderwall.com/p/mcrwag
+* review Nipun's IAWE importer 
 * docs on adding new disagg algo, adding new metrics, point from dev docs to v0.1 code 
 
 Functions described in docs that could be implemented easily in code : 
