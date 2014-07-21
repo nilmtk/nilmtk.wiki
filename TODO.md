@@ -7,7 +7,7 @@ Functions described in docs that could be implemented easily in code :
 * Fill appliance gaps 
 * activity distribution 
 
-Consider defining metadata defaults e.g if upstream isn't set then default to 0. And meter devices could have a "defsult_for_upstream"  setting 
+Consider defining metadata defaults e.g if upstream isn't set then default to 0. And meter devices could have a "default_for_upstream"  setting.  See [this issue in NILM Metadata](https://github.com/nilmtk/nilm_metadata/issues/8)
 
 Blog. Background. Plans for future features. No plans for big architectural changes to the core. Instead focus on polishing the core. 
 
