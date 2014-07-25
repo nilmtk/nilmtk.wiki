@@ -1,9 +1,8 @@
 * remove out of data wiki pages and notebooks 
-* review Nipun's IAWE importer 
 * docs on adding new disagg algo, adding new metrics, point from dev docs to v0.1 code 
 
 Functions described in docs that could be implemented easily in code : 
-* select top k appliances 
+* select top k appliances https://github.com/nilmtk/nilmtk/issues/142
 * Fill appliance gaps 
 * activity distribution 
 
@@ -14,7 +13,7 @@ Blog. Background. Plans for future features. No plans for big architectural chan
 ... 
 
 
-* train_test_split (see nilmtk.cross_validation.train_test_split in v0.1)
+* train_test_split (see nilmtk.cross_validation.train_test_split in v0.1) https://github.com/nilmtk/nilmtk/issues/135
 * load only required measurements
 * automatically decide size of chunk
 * Do we still need Hashable?  Try making ElecMeter and Appliance
