@@ -1,6 +1,6 @@
 A list of development projects.  For example, each of these projects might make a good BSc or MSc Computing individual research project.
 
-Before getting started on coding, please see our page on [development and coding stype](https://github.com/nilmtk/nilmtk/wiki/Development-and-coding-style)
+Before getting started on coding, please see our page on [development and coding style](https://github.com/nilmtk/nilmtk/wiki/Development-and-coding-style)
 
 * Implement a disaggregation algorithm.  e.g.:
   * build a disaggregation algorithm which does [approximate inference in a factorial (semi) hidden Markov model (F(S)HMM)](https://github.com/nilmtk/nilmtk/issues/78).
