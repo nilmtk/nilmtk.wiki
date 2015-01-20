@@ -9,7 +9,7 @@ Before getting started on coding, please see our page on [development and coding
 * The [nilmtk appliance / aggregate simulator](https://github.com/nilmtk/nilmtk/issues/26)
 * An HTML/JavaScript front-end (Nipun has already made great progress on this)
 * A graphical front-end for the new NILMTK processing Pipeline (maybe an interface like [Node-RED](http://nodered.org/)).
-* The existing FHMM and Combinatorial Optimisation modules assume that all data can fit into memory during training / disaggregation.  It would be got to modify the NILM algorithms so they can cope with datasets which are too large to fit into memory (i.e. by doing training and disaggregation chunk-by-chunk).  Producing an 'online' FHMM might require some computer science research!
+* The existing FHMM and Combinatorial Optimisation modules assume that all data can fit into memory during training / disaggregation.  It would be goot to modify the NILM algorithms so they can cope with datasets which are too large to fit into memory (i.e. by doing training and disaggregation chunk-by-chunk).  Producing an 'online' FHMM might require some computer science research!
 * compare the performance of one or more NILM algorithms as you change pre-processing:
   * sample rate
   * normalisation using voltage
