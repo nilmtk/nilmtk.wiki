@@ -4,7 +4,6 @@ Before getting started on coding, please see our page on [development and coding
 
 * Implement a disaggregation algorithm.  e.g.:
   * build a disaggregation algorithm which does [approximate inference in a factorial (semi) hidden Markov model (F(S)HMM)](https://github.com/nilmtk/nilmtk/issues/78).
-  * [implement Hart's NALM algorithms](https://github.com/nilmtk/nilmtk/issues/7):  it would be a great benchmark for the NILM research community. And it's an algorithm that *does work* fairly well and so having a stable implementation of Hart's work would allow nilmtk to be used in 'real' disaggregation scenarios like for OpenEnergyMonitor.
   * design and implement your own NILM algorithm (!)
   * implement any NILM algorithm from the literature 
 * The [nilmtk appliance / aggregate simulator](https://github.com/nilmtk/nilmtk/issues/26)
