@@ -1,8 +1,0 @@
-* Available as a cloud service- Something like Bidgely does.  A baby version of BigML or Weka on the cloud
-* Use case 1: 20 apartment unsupervised electricity disaggregation at IIIT Delhi. We already have a rated values. How different are these from the observed readings. How good accuracy can we get only based on rated values of some appliances. I think this is a very important aspect in making a scalable system. Say, we collect only the rated power values of main appliances. Can we now with this semi-supervised approach get good results. Can we tell what appliances deviate a lot from the rated power.
-* In-home Raspberry Pi / laptop doing disaggregation for a single user (e.g. as part of an OpenEnergyMonitor installation).  i.e. a single home where the only input to the system is the user’s aggregate power data and the system must use generic prior information to disaggregate the user’s aggregate load into appliances.
-* A NILM researcher who has just implemented a new NILM algorithm in the NILMTK framework and wants to test its performance using standard datasets and standard performance metrics. In the design space, this represents the **ease of use**.
-* Say I wish to see the correlations with other sensory stream and how it affects NILM and vice versa. Say, occupancy using electricity (NIOM papers in Buildsys 2013) or NILM using motion sensors, water-energy nexus. So, in the design space, this represents the **extensibility of the framework**.
-* Testing the effect of sample rate on NILM performance across all implemented NILM algorithms.
-* Matlab user who just wants to use nilmtk as a format converter
-* Matlab user who has done all disaggregation in Matlab and wants to use nilmtk just for plotting performance metrics
